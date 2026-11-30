@@ -1,6 +1,6 @@
 {
   "name": "@hermeticor/sdk-node",
-  "version": "0.4.23",
+  "version": "0.4.25",
   "description": "Typed Node.js client for the Hermeticor (Hermetica) API",
   "license": "MIT",
   "type": "module",
@@ -23,13 +23,16 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js"
     },
     "./lite": {
       "types": "./dist/lite.d.ts",
-      "default": "./dist/lite.js"
+      "import": "./dist/lite.js",
+      "require": "./dist/cjs/lite.js"
     }
   },
+  "main": "./dist/cjs/index.js",
   "files": [
     "dist"
   ],
@@ -38,9 +41,9 @@
   },
   "scripts": {
     "prepare": "npm run build",
-    "build": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', '{\\\"type\\\":\\\"commonjs\\\"}')\""
   },
   "peerDependencies": {
     "zod": ">=4"
